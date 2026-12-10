@@ -2,20 +2,24 @@
 # Problem description
 
 ## Part 1
-Given a set of cartesian points, compute the largest rectangle that can be constructed using a pair of points as its corners.
+Given a set of Cartesian points, compute the largest rectangle that can be formed.
 
-Loop over pairs of points and compute area.
+Loop over point pairs, computing area for each.
 
 
 ## Part 2
-Now instructed that green tiles connect vertices adjacent in the given list.  Combinging green and red tiles forms a closed polygon.  All tiles within this polygon are also green.
+Informed that green tiles connect points in the list.
+Combining green and red tiles forms a closed polygon.
+All tiles within this polygon are also green.
 
-Goal is to find largest rectangle that can be made with red tiles in opposite corner and entirely filled with green tiles.
+Find largest rectangle that can be made with red tiles in opposite corner and only filled with green tiles.
 
 Solution:
-Cast rays from each candidate point.  If the ray intersects the polygon an odd number of times, it is an interior point;  if odd, it is exterior.
+Cast rays from each candidate point.
+If the ray intersects the polygon an odd number of times, it is an interior point;  if odd, it is exterior.
 
 '''
+
 
 import matplotlib.pyplot as plt
 import logging
