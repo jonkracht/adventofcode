@@ -21,15 +21,17 @@ import sys
 # SESSION = "53616c7465645f5f4fd5794ffe38cdbd16a22f3f5ebf860f1c93412e98ca6f709eac112f32d19a81ab63253cfd440cc316b8ab9806ef1d57bf920a2d3309c89c"
 # SESSION = '53616c7465645f5fb1dc6895a282beff4e8cf60807d54389ac940b735c26c3fa1781e2c7229ddb84ee6c8613147f8657683125ed7c6cbdb1eb204d64a27186e9'
 # SESSION = '53616c7465645f5f02a746d34b0f0ae70dd29a2c2d6ffe48cf7682048c51abb2a8f96dcfdf37739212e1e6bdc8ad76f36de494a0a31ca71789b61269fe515248'
-SESSION = "53616c7465645f5f2c149d8b750e920d121f1cf70e05afce726feab08bc34cbb2bfc115362e4f056d15ee28e492e865d8fabb817002f776c06f691b14a257a0d"
+# SESSION = "53616c7465645f5f2c149d8b750e920d121f1cf70e05afce726feab08bc34cbb2bfc115362e4f056d15ee28e492e865d8fabb817002f776c06f691b14a257a0d"
+SESSION = "53616c7465645f5f2ed398bb92e6064426e1c38bc18281fcb89f93e8309e662567a050145e75f0d3dbe3ab5f5fe553d9d8f3ba7dabf7bb53a56bc21cc60db544"
 useragent = "github.com/jonkracht"
 
 parser = argparse.ArgumentParser(description="Read input")
-parser.add_argument("--year", type=int, default=2024)
+parser.add_argument("--year", type=int, default=2026)
 parser.add_argument("--day", type=int, default=1)
 args = parser.parse_args()
 
-cmd = f"curl https://adventofcode.com/{args.year}/day/{args.day}/input --cookie \"session={SESSION}\" -A '{useragent}'"
+cmd = f"curl https://adventofcode.com/{args.year}/day/{
+    args.day}/input --cookie \"session={SESSION}\" -A '{useragent}'"
 output = subprocess.check_output(cmd, shell=True)
 output = output.decode("utf-8")
 print(output, end="")
