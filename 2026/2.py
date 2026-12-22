@@ -3,8 +3,16 @@
 # Problem description
 
 ## Part 1
+Given a map made up of a repeated cell ('roygbv') and list of locations to visit.
+Compute how much distance is covered to reach list locations (can only move forward/right).
+
 
 ## Part 2
+Reorder list locations to yield maximum distance traveled.
+
+The ordering with maximum distance will occur when all locations of similar type are grouped together.
+Iterating over location types, identify farthest from current.
+Include trips to same location type.
 
 '''
 
@@ -77,7 +85,7 @@ while len(unvisited) > 0:
     n = input.count(next_loc)
     logging.info(f"{n-1} additional instances of '{next_loc}' found.")
 
-    p2 += (n-1) * 6
+    p2 += (n - 1) * len(pattern)
 
     logging.info(f"Moving to '{next_loc}' locations {
         n-1} additional times.")
