@@ -10,13 +10,17 @@
 
 
 import sys
+import logging
 
+logging.basicConfig(level=logging.INFO)
 
 infile = sys.argv[1] if len(sys.argv) >= 2 else "./inputs/2.in"
 
 input = open(infile).read().strip()
 
 pattern = 'roygbv'
+
+logging.info("Beginning Part 1.")
 
 # Compute nested dictionary of distances between points in pattern
 distances = {}
@@ -36,7 +40,7 @@ for next_loc in list(input):
 
     loc = next_loc
 
-print(f"Solution to Part 1:  {p1}")
+logging.info(f"Solution to Part 1:  {p1}")
 
 
 # Part 2
@@ -45,10 +49,12 @@ p2 = 0
 unvisited = list(set(input))  # list of location to visti
 loc = 'r'  # starting location
 
-print(f"\n---\nPart 2:")
-print(f"\nBeginning at location {loc}.")
+logging.info(f"Beginning Part 2.")
+logging.info(f"Starting at location '{loc}'.")
 
 while len(unvisited) > 0:
+
+    logging.info(f"Iterating with {len(unvisited)} unvisited point(s).")
 
     # Find point in 'unvisited' furthest away
     d = 0
@@ -58,23 +64,25 @@ while len(unvisited) > 0:
             next_loc = pt
             d = dd
 
-    print(f"\nFarthest unvisited point from '{
-          loc}' is '{next_loc}' with distance {d}.")
+    logging.info(f"Farthest unvisited point from '{
+        loc}' is '{next_loc}' with distance {d}.")
     unvisited.remove(next_loc)
 
     # Compute distance to travel to new point
     p2 += distances[loc][next_loc]
-    print(f"Moving to new location '{next_loc}'.")
-    print(f"Current subtotal is {p2}.")
+    logging.info(f"Moving {d} to new location '{next_loc}'.")
+    logging.info(f"Subtotal is {p2}.")
 
     # Compute distance to visit all such points
     n = input.count(next_loc)
+    logging.info(f"{n-1} additional instances of '{next_loc}' found.")
+
     p2 += (n-1) * 6
 
-    print(f"Moving to '{next_loc}' locations {
-          n-1} times.")
-    print(f"Current subtotal is {p2}.")
+    logging.info(f"Moving to '{next_loc}' locations {
+        n-1} additional times.")
+    logging.info(f"Subtotal is {p2}.")
 
     loc = next_loc
 
-print(f"\nSolution to Part 2:  {p2}")
+logging.info(f"Solution to Part 2:  {p2}")
